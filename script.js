@@ -178,6 +178,19 @@ if (gsapReady) {
         );
       });
 
+      const copySection = document.querySelector('#copy-trading');
+      const copyUnderline = copySection?.querySelector('.copy-title-underline path');
+      if (copySection && copyUnderline) {
+        const underlineLength = copyUnderline.getTotalLength();
+        gsap.set(copyUnderline, { strokeDasharray: underlineLength, strokeDashoffset: underlineLength });
+        gsap.to(copyUnderline, {
+          strokeDashoffset: 0,
+          duration: 1.05,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: copySection, start: 'top 72%', toggleActions: 'play none play reverse' }
+        });
+      }
+
       const pricePath = document.querySelector('.price-line path');
       if (pricePath) {
         const length = pricePath.getTotalLength();
